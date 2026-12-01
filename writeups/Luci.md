@@ -4,11 +4,11 @@
 
 ## What changed from the spec, and why
 
-Our spec had a non-generic `PartyQueue` with `remove(ticketId)`, `findByName`, and `toList`, and put ticket IDs and validation in `Party`. We built a generic `Queue<T>` with `removeIf` and `enumerate`, and moved the restaurant rules into `Waitlist`: ticket IDs live in a private `Entry`, and validation is in `addParty`. This kept the queue reusable and `Party` a plain record. The listener method also became `onWaitlistEvent`, and `WaitlistEvent` now carries the ticket ID. The console removes by name prefix instead of ticket ID because ticket numbers are not shown yet.
+We expanded on the original spec by adding a History option to track past seated tables and using GridPrinter to format and polish our console output. Architecturally, we moved the ticket ID into a private Entry class so that IDs remain strictly within the Waitlist domain rather than living on the party itself. In the original spec, ConsoleView listened to events directly, but we changed it so WaitlistController acts as the sole listener, allowing it to cleanly intercept events and route them into History.
 
 ## Separation of concerns: Week 10 vs. now
 
-In Week 10 I thought it meant [splitting code into classes so each file stays small]. Now I think it means each class has one reason to change, so a new feature touches one layer, not three. For example only `Waitlist` touches the queue, and `History` does not know `Waitlist` exists.
+In Week 10 I thought it meant splitting code into classes so each file stays small. Now I think it means each class has one reason to change, so a new feature touches one layer, not three. Now I see it as structuring classes so they can coordinate in flexible, decoupled ways without tight, direct dependencies—meaning a change or new feature doesn't require rewiring how everything talks to each other.
 
 ## Where MVC helped, and what the D4 feature revealed
 
